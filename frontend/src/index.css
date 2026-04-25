@@ -1,0 +1,110 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #ffffff;
+  --bg-subtle: #f8fafc;
+  --ink: #020617;
+  --ink-muted: #475569;
+  --line: #e2e8f0;
+  --signal: #e11d48;
+}
+
+html, body, #root {
+  height: 100%;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+body {
+  font-family: "IBM Plex Sans", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: #020617;
+  color: #ffffff;
+}
+
+/* Swiss borders */
+.hairline { border: 1px solid var(--line); }
+.hairline-t { border-top: 1px solid var(--line); }
+.hairline-b { border-bottom: 1px solid var(--line); }
+
+/* Glass bubble */
+.glass {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+}
+.glass-dark {
+  background: rgba(2, 6, 23, 0.65);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+/* Recording pulse */
+@keyframes rec-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.55); }
+  50% { box-shadow: 0 0 0 12px rgba(225, 29, 72, 0); }
+}
+.rec-dot {
+  animation: rec-pulse 1.4s infinite;
+}
+
+/* Typewriter caret */
+@keyframes blink { 50% { opacity: 0; } }
+.caret::after {
+  content: "_";
+  margin-left: 2px;
+  animation: blink 1s steps(1) infinite;
+}
+
+/* Headings */
+.font-heading { font-family: "Cabinet Grotesk", "IBM Plex Sans", system-ui, sans-serif; }
+
+/* Sharp buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 0.75rem 1.25rem; font-weight: 600;
+  border: 1px solid transparent;
+  transition: transform 200ms ease, background-color 200ms ease, color 200ms ease;
+}
+.btn:active { transform: scale(0.97); }
+.btn-primary { background: var(--signal); color: #fff; }
+.btn-primary:hover { background: #be123c; color: #fff; }
+.btn-secondary { background: #0f172a; color: #fff; }
+.btn-secondary:hover { background: #1e293b; }
+.btn-ghost { background: transparent; color: #020617; border-color: #e2e8f0; }
+.btn-ghost:hover { background: #f8fafc; }
+
+/* Data-dense table */
+.grid-cell { border: 1px solid var(--line); }
+
+/* Kbd */
+kbd {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 11px;
+  border: 1px solid var(--line);
+  padding: 1px 6px;
+  border-radius: 3px;
+  background: #f8fafc;
+  color: #475569;
+}
+
+/* Hide scrollbars for decorative overflow */
+.no-sb::-webkit-scrollbar { display: none; }
+.no-sb { scrollbar-width: none; }
+
+/* Fade in */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-up { animation: fadeUp 0.5s ease forwards; }

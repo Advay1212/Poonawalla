@@ -1,0 +1,120 @@
+{
+  "theme": "LIGHT",
+  "archetype": "4 (Swiss & High-Contrast)",
+  "vibe": "Authority, Clarity, Truth. Objective, rigid, functional. No generic SaaS gradients. Color is Function Only.",
+  "typography": {
+    "headings": {
+      "family": "Cabinet Grotesk",
+      "fallback": "sans-serif",
+      "weights": ["300", "500", "800"],
+      "usage": "Use for all major section titles, numbers, and primary data points.",
+      "styles": "tracking-tight, leading-none. Use radical weight contrast (e.g., light 300 vs black 800)."
+    },
+    "body": {
+      "family": "IBM Plex Sans",
+      "fallback": "sans-serif",
+      "weights": ["400", "500", "600"],
+      "usage": "Use for all paragraphs, labels, forms, and general UI text.",
+      "styles": "leading-relaxed, highly legible."
+    },
+    "monospace": {
+      "family": "IBM Plex Mono",
+      "usage": "Use for extracted JSON data, admin audit logs, timestamps, and technical details."
+    },
+    "hierarchy": {
+      "h1": "text-4xl sm:text-5xl lg:text-6xl tracking-tighter font-extrabold",
+      "h2": "text-2xl sm:text-3xl lg:text-4xl tracking-tight font-bold",
+      "h3": "text-xl sm:text-2xl font-semibold",
+      "h4": "text-lg sm:text-xl font-medium",
+      "body": "text-base",
+      "small": "text-sm",
+      "overline": "text-xs uppercase tracking-[0.2em] font-semibold text-slate-500"
+    }
+  },
+  "colors": {
+    "primary": {
+      "DEFAULT": "#E11D48",
+      "hover": "#BE123C",
+      "foreground": "#FFFFFF",
+      "description": "Signal Red - Used EXCLUSIVELY for primary CTAs (Begin Onboarding, Accept Offer) and active recording states. Never used as a background fill for large areas."
+    },
+    "secondary": {
+      "DEFAULT": "#0F172A",
+      "hover": "#1E293B",
+      "foreground": "#F8FAFC",
+      "description": "Deep Slate - Used for secondary buttons and strong contrast blocks."
+    },
+    "background": {
+      "DEFAULT": "#FFFFFF",
+      "subtle": "#F8FAFC",
+      "surface": "#FFFFFF",
+      "description": "Stark White and 5% Grey. Keep backgrounds purely neutral."
+    },
+    "text": {
+      "primary": "#020617",
+      "secondary": "#475569",
+      "muted": "#64748B",
+      "inverse": "#FFFFFF"
+    },
+    "border": {
+      "DEFAULT": "#E2E8F0",
+      "active": "#94A3B8"
+    },
+    "status": {
+      "success": "#059669",
+      "warning": "#D97706",
+      "error": "#DC2626",
+      "info": "#2563EB"
+    }
+  },
+  "spacing_and_layout": {
+    "system": "Generous Spacing Philosophy: p-6, p-8, p-12.",
+    "grid_borders": "The 'Technical' Look. Use border-collapse style layouts. Elements separated by 1px solid borders rather than relying on drop shadows. Expose the skeleton.",
+    "bento_grid": "Use asymmetrical spans for dashboard widgets. Mix tall, wide, and square cells.",
+    "containers": "Containers with borders must have internal padding (p-6 or p-8).",
+    "mobile_first": "Always start with grid-cols-1."
+  },
+  "surfaces_and_effects": {
+    "cards": "Flat background, 1px subtle border (border-slate-200), NO shadow by default. On hover: slight lift (-translate-y-1) and shadow-lg.",
+    "glassmorphism_floating": "The 'Crystal' Variant. For AI conversation bubbles overlaid on video: bg-white/70 backdrop-blur-2xl border border-white/40 shadow-[0_8px_32px_rgba(0,0,0,0.12)]. Add backdrop-saturate-150.",
+    "overlays": "Never use solid black overlays. For the hero image overlay (if used), bg-white/20 to bg-white/40."
+  },
+  "motion_and_interactions": {
+    "buttons": "transition-transform duration-200 ease-out active:scale-95. Hover states MUST explicitly set text color.",
+    "video_ui": "Use smooth staggered entrances for the AI conversational bubbles.",
+    "processing": "Use a subtle monospace typewriter effect or precise progress bar for 'Extracting data...' to emphasize technical capability."
+  },
+  "components_strategy": {
+    "marketing_landing": "Pure HTML + Tailwind CSS. Massive typography, stark contrasts.",
+    "wizard": "Full height or large container layout. Floating glass panels over the video feed.",
+    "admin_dashboard": "Shadcn UI (Tables, Tabs, Cards, Badges). Highly dense, technical. 'Control Room' grid (grid-cols-4).",
+    "forms": "Use Shadcn Input, Select. Custom styling to fit the Swiss archetype (sharp corners or minimal 4px radius)."
+  },
+  "media": {
+    "hero_background": {
+      "url": "https://images.unsplash.com/photo-1773665435643-f0448735ea2f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMjV8MHwxfHNlYXJjaHwxfHxtb2Rlcm4lMjBhcmNoaXRlY3R1cmUlMjBnbGFzcyUyMGJ1aWxkaW5nJTIwY2xlYW4lMjBza3l8ZW58MHx8fHwxNzc2Nzc3MjQ5fDA&ixlib=rb-4.1.0&q=85",
+      "alt": "Modern glass skyscraper against a clear blue sky",
+      "usage": "Use as a subtle, structural background for the entry page, highly desaturated or overlaid with a white gradient to ensure text readability."
+    },
+    "video_placeholder": {
+      "url": "https://images.unsplash.com/photo-1758598306835-2c030e203707?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxODF8MHwxfHNlYXJjaHwxfHxwcm9mZXNzaW9uYWwlMjBwZXJzb24lMjB0YWxraW5nJTIwdG8lMjB3ZWJjYW0lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NzY3NzcyNDl8MA&ixlib=rb-4.1.0&q=85",
+      "alt": "Woman in a suit looking at the camera",
+      "usage": "Use as the placeholder image for the webcam feed inside the wizard before camera starts, and inside the Admin detail view."
+    },
+    "icons": {
+      "library": "@phosphor-icons/react",
+      "style": "Duotone or Regular weight. Highly technical."
+    }
+  },
+  "data_testid_rules": "All interactive and key informational elements MUST include a data-testid attribute in kebab-case (e.g., data-testid='begin-onboarding-button').",
+  "instructions_to_main_agent": [
+    "Strictly follow the 'Swiss & High-Contrast' archetype. Color is for function, not decoration.",
+    "Avoid generic Tailwind shadows on cards; rely on 1px borders (border-collapse look).",
+    "Use Cabinet Grotesk for all Headings, IBM Plex Sans for body, and IBM Plex Mono for the JSON extractions.",
+    "The Onboarding Wizard MUST feel like an AI conversation: Place the webcam feed prominently, overlay the 'AI Prompt' in a crystal glassmorphic bubble, and show user 'live-like transcript' below it.",
+    "For the Processing Screen, build a highly technical stepper (e.g., 'Extracting Whisper STT...', 'Estimating Risk...').",
+    "The Loan Offer Card should look like a formal financial document—big stark numbers, minimal fluff.",
+    "The Admin Dashboard must be high-density 'Control Room' style. Build a robust Shadcn Table with status badges and filters.",
+    "Admin Detail View: Split screen with Video Playback + Transcript on the left, and Extracted JSON + AI Reasoning Trace (in Mono font) on the right."
+  ]
+}

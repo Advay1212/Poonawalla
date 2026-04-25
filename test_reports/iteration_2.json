@@ -1,0 +1,40 @@
+{
+  "summary": "Iteration 2: added 29 new auth-specific backend tests (signup, login, /me JWT + cookie path, /logout, Emergent /session bogus id, OTP send/verify/rate-limit, /api/sessions auth-gating, /api/my/sessions user filtering + isolation, MongoDB unique indexes). Also patched 3 existing TestSessions/TestProcessPipeline tests to pass an auth Bearer (since POST /api/sessions is now auth-gated). Full pytest run: 59/59 PASSED in ~20s. No backend issues found.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "POST /api/auth/session (Emergent OAuth)", "issue": "Upstream Emergent auth returned status 502 in some runs for bogus session_id (still !=200 so test passes as 401), but backend propagates raw upstream text verbatim — consider sanitising to a consistent 401 error body."},
+      {"endpoint": "/api/auth/* (auth module)", "issue": "asyncio.get_event_loop() inside build_auth_router for _ensure_indexes is deprecated in Python 3.11 and can fail silently outside a running loop; prefer startup event or asyncio.create_task under a lifespan handler."},
+      {"endpoint": "POST /api/auth/signup", "issue": "Pydantic EmailStr rejects 'not-an-email' with 422 as expected, but duplicate-email check is performed BEFORE phone-format validation — an unrelated 400 'invalid phone' can leak that the email is/was available. Order checks: validate phone first, THEN uniqueness."}
+    ]
+  },
+  "frontend_issues": {"ui_bugs": [], "integration_issues": [], "design_issues": []},
+  "test_report_links": [
+    "/app/backend/tests/backend_test.py",
+    "/app/test_reports/pytest/pytest_results.xml"
+  ],
+  "action_items": [
+    "(optional) Normalise /auth/session error body so upstream Emergent payload isn't echoed verbatim",
+    "(optional) Move _ensure_indexes() into FastAPI @app.on_event('startup') or lifespan for reliability",
+    "(optional) In signup, validate phone format before duplicate-email lookup to avoid leaking email existence via error-code ordering"
+  ],
+  "critical_code_review_comments": [
+    "CORS: server.py uses allow_origins=['*'] with allow_credentials=False on the base middleware, then injects a second per-request middleware that reflects Origin + sets Allow-Credentials=true for /api/auth/*. Works but is subtle — a single CORSMiddleware with allow_origin_regex and allow_credentials=True is cleaner.",
+    "auth.py session_token cookie is set with secure=True + samesite='none' which is correct for cross-site preview, but means local http dev will NOT receive the cookie. Document this or gate by env (e.g. SECURE_COOKIES).",
+    "auth.py _get_user_by_token treats a Bearer that fails JWT decode as a potential Emergent session_token fallback. If both paths fail the user sees a generic 401 — acceptable but adds a DB lookup for every bad JWT; consider rejecting non-JWTs when they don't look like base64url.",
+    "auth.py otp_codes uses $gte on ISO string `created_at` for rate-limit counting. String comparison happens to work for UTC ISO with fixed offset, but is fragile — store as BSON datetime.",
+    "server.py `/api/sessions` is now auth-gated, but `/api/sessions/{id}/consent`, `/answer`, `/frame`, `/process` remain public. Per design note this is intentional so the wizard works with just session_id, but any leaked/guessed session_id allows a third party to submit answers and trigger LLM spend. Consider signing the session_id or binding a short-lived JWT to the session at creation time.",
+    "server.py `/api/my/sessions` returns raw session documents including full `ai_trace`, answers, and extracted PII (income, employer). Consider a lighter list projection."
+  ],
+  "updated_files": [
+    "/app/backend/tests/backend_test.py (added user_creds/user_token/user_headers fixtures + 29 new tests across TestAuthSignupLogin, TestAuthMeLogout, TestAuthEmergentSession, TestAuthOTP, TestAuthGatedSessions, TestPublicSessionLookup, TestMongoIndexes; patched 3 existing session-creation calls to pass Bearer)",
+    "/app/memory/test_credentials.md (documented new auth endpoints and test-user convention)"
+  ],
+  "success_rate": {"backend": "100% (59/59)", "frontend": "N/A (skipped per request)"},
+  "test_credentials": "admin/admin123 still valid. New user auth auto-generated per run: email=test_user_<uuid8>@example.com, password=TestPass@123, phone=+91<8 digits>. See /app/memory/test_credentials.md.",
+  "seed_data_creation": "Each run creates 3-5 fresh users via /auth/signup (all prefixed with test_user_ / test_signup_ / iso1_ / iso2_) plus a direct-mongo-inject Google-style user (cookie_user_<uid>). None of the old 30 tests or their data were disturbed.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Backend is fully green at 59/59. All new auth flows (signup/login/me/cookie/logout/OTP/rate-limit/gated sessions/my-sessions/isolation) are covered and persisting. Frontend was intentionally skipped per review_request (backend-only). If frontend testing is requested next iteration, verify: (1) /login and /signup screens exist and integrate with /auth/signup+/auth/login, (2) Google button redirects to Emergent OAuth with correct origin, (3) unauth users are redirected to login BEFORE the wizard/onboarding page, (4) OTP screen displays debug_code in dev for convenience. Test-user creation is idempotent: the user_token fixture falls back to /login on 409.",
+  "rca_of_the_issue": "N/A — no bugs reproduced. Two intermediate test-run failures during authoring were self-inflicted (hex-based phone suffix contained letters, and TestSessions depended on pytest.shared_session_id that broke when its predecessor errored). Both fixed by switching to 8-digit numeric phone generation and adding a proper user_token fixture."
+}
